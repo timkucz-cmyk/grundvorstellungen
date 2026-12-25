@@ -83,9 +83,8 @@ function zaehlerText(liste) {
 
 // ---------- Karten ----------
 function renderKarten() {
-  kopfStart("", "Grundvorstellungen", "Was soll man sich unter einem mathematischen Begriff vorstellen? Die gemeinsame Sprache der Fachschaft – von Klasse 5 bis Q2.");
+  kopfStart("", "Grundvorstellungen", "Gemeinsame Sprache der Fachschaft, Klasse 5 bis Q2");
   main.innerHTML = filterBlock();
-  $("#hinweis").textContent = "Das Kürzel oben rechts zeigt die Leitidee.";
   filterAktivieren(() => {
     const liste = gefiltert();
     $("#zaehler").textContent = zaehlerText(liste);
@@ -118,10 +117,9 @@ function renderLinie() {
 
 // ---------- Plakate ----------
 function renderPlakate() {
-  kopfStart("plakate", "Plakate", "Ein DIN-A1-Plakat je Begriff – für die Klassenräume, damit die Grundvorstellungen im Unterricht präsent sind.");
+  kopfStart("plakate", "Plakate", "Ein DIN-A1-Plakat je Begriff");
   const fertig = KONZEPTE.filter((k) => k.ausarbeitung);
-  main.innerHTML = `<div class="block"><p style="margin:0">Plakate gibt es für ausgearbeitete Begriffe. Drucken: Plakat öffnen → „Drucken / als PDF“ → Papierformat A1, Ränder „keine“.</p></div>
-    <div class="karten">${fertig.map((k) => `<a class="karte" href="#plakat/${k.id}">
+  main.innerHTML = `<div class="karten">${fertig.map((k) => `<a class="karte" href="#plakat/${k.id}">
       <div class="oben"><span>Kl. ${spanne(k)}</span>${kz(k.leitidee)}</div><h3>${k.name}</h3>
       <div class="pillen">${k.gv.map((g) => `<span class="pille">${g.name}</span>`).join("")}</div><span class="mehr">Plakat öffnen →</span></a>`).join("")}</div>`;
 }
